@@ -35,7 +35,7 @@ SVD does not beat one light threshold. In this office the light is nearly always
 
 1. In the Arduino IDE's Library Manager, install `RTClib` and `DHT sensor library`, both from Adafruit, with the libraries they ask for.
 2. Open `env/env.ino`, choose the Mega 2560 and upload it. To check only the temperature and humidity sensor first, use `testtemp/testtemp.ino`.
-3. Close the Serial Monitor. In a terminal, in this folder:
+3. Close the Serial Monitor. In a terminal, in this folder, with Python 3.10 or newer:
 
 ```
 python3 -m venv .venv
