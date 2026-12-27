@@ -1,0 +1,6 @@
+matplotlib>=3.9.2
+numpy>=2.1
+pandas>=2.2.3
+pyserial>=3.5
+pytest>=8.3
+scikit-learn>=1.5.2
