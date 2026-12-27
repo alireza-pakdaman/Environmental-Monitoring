@@ -1,0 +1,35 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the arithmetic of the sketch
+        run: c++ -std=c++11 -Wall -Wextra tests/test_readings.cpp -o /tmp/test_readings && /tmp/test_readings
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - name: Test the logger and the analysis
+        run: python -m pytest
+
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the Mega's core and the libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install RTClib "DHT sensor library" LiquidCrystal
+      - name: Compile both sketches
+        run: |
+          arduino-cli compile --fqbn arduino:avr:mega --warnings all env
+          arduino-cli compile --fqbn arduino:avr:mega --warnings all testtemp
