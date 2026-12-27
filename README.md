@@ -1,42 +1,37 @@
-# Environmental Monitoring 
+# Environmental Monitoring
 
-## Introduction
-This project aims to create an environmental monitoring system that collects data from different environmental parameters, performs basic processing on the data, displays the results, and stores the data on a Mac for further analysis. The system consists of an Arduino Uno board, sensors, and a USB cable for data transmission.
+A small sensor station on a Mega 2560 board. About every five seconds it reads temperature, humidity and light, shows them on a 16x2 display and sends a row with the time over USB. A Python script on the computer saves the rows to a text file.
 
-## Materials
-- Arduino Uno board
-- Temperature and humidity module
-- Photo-resistor module
-- Water level sensor
-- DS-1307 RTC module
-- LCD1602 module
-- Breadboard
-- Jumper wires
-- Mac computer
-- Arduino IDE software
-- Processing software
+![The station running on a breadboard](station.jpg)
 
-## Methodology
-The system is divided into four main parts: data collection, data processing, data display, and data storage.
+## Files
 
-### Data collection
-The sensor node is equipped with temperature and humidity module, photo-resistor module, and water level sensor. The DS-1307 RTC module is used to timestamp the data. The sensor data is collected at a fixed interval and stored in the Arduino's memory.
+- `env/env.ino`: the sketch that runs on the board
+- `arduino_data_logger.py`: the logger that runs on the computer
+- `testtemp/testtemp.ino`: only reads the temperature and humidity sensor, to check the wiring first
 
-### Data processing
-The collected data is processed by the Arduino Mega board. Basic processing, such as averaging, filtering, and normalization, is performed on the data. The processed data is then displayed on the LCD1602 module in real-time.
+## Wiring
 
-### Data display
-The LCD1602 module is used to display the processed data. The display shows the current value of each environmental parameter being monitored. The display is updated at a fixed interval to show the latest readings.
+| Part | Pins on the Mega |
+| --- | --- |
+| DHT11 temperature and humidity sensor | digital 2 |
+| Photoresistor module | analog A0 |
+| DS1307 clock module | SDA 20, SCL 21 |
+| 16x2 LCD | RS 8, E 9, D4 to D7 on 4 to 7 |
 
-### Data storage
-The processed data is transmitted to the Mac computer via USB cable. The data is stored on the computer using a serial communication protocol. The stored data can be further analyzed using software such as Processing.
+## Run it
 
-## Results
-The system successfully collects data from different environmental parameters, performs basic processing on the data, displays the results, and stores the data on a Mac for further analysis. The data display helps to interpret the results and identify trends or anomalies in the data. The stored data can be further analyzed using software such as Processing.
+1. In the Arduino IDE's Library Manager, install `RTClib` and `DHT sensor library`, both from Adafruit, with the libraries they ask for.
+2. Open `env/env.ino`, choose the Mega 2560 and upload it.
+3. Close the Serial Monitor. In a terminal, run `python3 -m venv .venv`, `source .venv/bin/activate` and `pip install pyserial`.
+4. Set `arduino_port` in `arduino_data_logger.py` to your board's port and run `python arduino_data_logger.py`. Ctrl+C stops it.
 
-## Conclusion
-The environmental monitoring system with basic processing and data storage is a useful tool for analyzing and interpreting data from different environmental parameters. The system can be further improved by adding more sensors and expanding the data analysis capabilities.
+Rows are added to `arduino_data.txt` as `year/month/day hour:minute:second,temperature in C,humidity in %,light from 0 to 1023`.
 
-## References
-- Arduino. (n.d.). Arduino Home. Retrieved from https://www.arduino.cc/
-- Processing Foundation. (n.d.). Processing Home. Retrieved from https://processing.org/
+The light number falls as it gets brighter, so the display calls anything under 300 high, under 600 medium and the rest low. The saved row keeps the raw number.
+
+## Known issues
+
+- This repository only has the station and the logger. The analysis of the readings is not in it.
+- The sketch sets the clock to the moment it was compiled every time the board starts, so the date and time are off. Within one run, the time between rows is right.
+- When the DHT11 does not answer, the file gets an error line and a row with `nan`.
