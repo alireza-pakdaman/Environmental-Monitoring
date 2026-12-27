@@ -1,4 +1,4 @@
-![Poster: the station on a breadboard, next to a chart of office temperature over two days that is rebuilt from 5 of 90 numbers](images/poster.webp)
+![Poster: the station on a breadboard, next to a chart of office temperature over two days that is rebuilt from 5 of 90 components](images/poster.webp)
 
 # Environmental Monitoring
 
@@ -15,7 +15,7 @@ The photo is from April 2023, with the first version of the sketch. The chart ne
 
 ## Result
 
-Half an hour of three sensors is 90 numbers. With SVD, 5 numbers hold 99.3% of their variation. The blue line is rebuilt from those 5 numbers only:
+Half an hour of three sensors is 90 numbers. SVD turns them into 5 new ones that hold 99.3% of the variation. The blue line is rebuilt from those 5 only, half hour by half hour:
 
 ![Two days of readings with the main pattern on top, and the share of the variation that each component holds](images/svd_uci.png)
 
@@ -77,7 +77,7 @@ GitHub runs them on every push and compiles both sketches for the Mega.
 | Part | Pins on the Mega |
 | --- | --- |
 | DHT11 temperature and humidity sensor | digital 2 |
-| Photoresistor module | analog A0 |
+| Photoresistor to GND, with a fixed resistor to 5V | analog A0 |
 | DS1307 clock module | SDA 20, SCL 21 |
 | 16x2 LCD | RS 8, E 9, D4 to D7 on 4 to 7 |
 | Water level sensor (optional) | analog A1 |

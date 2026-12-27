@@ -13,7 +13,7 @@ const bool HAS_WATER_SENSOR = false;
 const int WATER_DRY = 0;
 const int WATER_FULL = 1023;
 
-// The light module's number falls as it gets brighter.
+// The light sensor's number falls as it gets brighter.
 const int LIGHT_DARK = 1023;
 const int LIGHT_BRIGHT = 0;
 
@@ -43,7 +43,7 @@ void setup() {
     lcd.print(F("Clock not found"));
     while (true) {}
   }
-  // The clock has a battery and keeps the time while the board is off. The
+  // With a battery the clock keeps the time while the board is off. The
   // compile time is only a first guess for a clock that has stopped.
   if (!rtc.isrunning()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
 
