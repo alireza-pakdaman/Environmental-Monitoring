@@ -1,0 +1,6 @@
+.DS_Store
+.arduino/
+.pytest_cache/
+.venv/
+__pycache__/
+data/
